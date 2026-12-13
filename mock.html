@@ -397,7 +397,7 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
     var nmMed = b.n.toLowerCase();
     for (var mi=0; mi<MEDS.length; mi++){ if (MEDS[mi].cat === b.c && MEDS[mi].re.test(nmMed)){ med = MEDS[mi]; break; } }
   }
-  var bizLabel = med ? med.label : (sub ? sub.label : b.k);
+  var bizLabel = b.c ? b.c.toLowerCase() : (med ? med.label : (sub ? sub.label : b.k));
   var eyebrowType = med ? med.short : (sub ? sub.short : b.c);
 
   var set = med ? {hero:med.hero, gal:med.gal} : sub ? {hero:sub.hero, gal:sub.gal} : (SETS[theme] || SETS.generic);
@@ -557,9 +557,9 @@ footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lin
   '</div></div></footer>'+
   '<div class="sticky">'+btnCall('btn-solid','Call now')+btnWa('btn-wa')+'</div>';
 
-  document.title = b.n + ' · ' + b.k + ' in ' + b.a + ' (sample site by Ram Charan)';
+  document.title = b.n + ' · ' + (b.c?b.c.toLowerCase():b.k) + ' in ' + b.a + ' (sample site by Ram Charan)';
   document.querySelector('meta[name="description"]').setAttribute('content',
-    b.n + ' is a ' + b.k + ' in ' + b.a + (hasRating?', rated ' + b.g + ' from ' + b.r + ' Google reviews. ':'. ') + 'Sample one-page site by Ram Charan.');
+    b.n + ' is a ' + (b.c?b.c.toLowerCase():b.k) + ' in ' + b.a + (hasRating?', rated ' + b.g + ' from ' + b.r + ' Google reviews. ':'. ') + 'Sample one-page site by Ram Charan.');
 
   /* top bar on scroll */
   var bar = document.createElement('div');
