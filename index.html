@@ -15,7 +15,7 @@ h1{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}
 .bar i{display:block;height:100%;width:0;background:#1fa855;transition:width .2s}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chip{background:#1b1b1b;border:1px solid #2a2a2a;color:#c8c8c8;border-radius:999px;padding:7px 11px;font-size:12.5px;cursor:pointer}
-.chip[aria-pressed=true]{background:#1fa855;border-color:#1fa855;color:#062b18;font-weight:600}
+.chip[aria-pressed=true]{background:#f2f0ec;border-color:#f2f0ec;color:#0e0e0e;font-weight:600}
 .search{width:100%;margin-top:8px;background:#151515;border:1px solid #2a2a2a;color:#eee;border-radius:10px;padding:11px 12px;font-size:15px}
 .search::placeholder{color:#6f6f6f}
 .intro{font-size:13px;color:#9a9a9a;margin:12px 0 2px}
@@ -42,7 +42,6 @@ footer a{color:#8ab4f8;text-decoration:none}
   <h1>Warangal call list - tap to send</h1>
   <div class="count" id="count">0 of 0 sent</div>
   <div class="bar"><i id="bar"></i></div>
-  <div class="filters" id="areas"></div>
   <div class="filters" id="cats"></div>
   <input class="search" id="q" type="search" placeholder="Search a name or area" autocomplete="off">
 </header>
@@ -53,7 +52,7 @@ footer a{color:#8ab4f8;text-decoration:none}
 <div id="list"></div>
 <div id="sentinel" style="height:1px"></div>
 <footer>
-  <div><strong>Ram Charan</strong> &middot; <a href="https://"></a> &middot; +91 93817 20929 &middot; <a href="mailto:bitlaramcharan5@gmail.com">bitlaramcharan5@gmail.com</a></div>
+  <div><strong>Ram Charan</strong> &middot; +91 93817 20929 &middot; <a href="mailto:bitlaramcharan5@gmail.com">bitlaramcharan5@gmail.com</a></div>
   <div style="margin-top:6px">Numbers, ratings and reviews from their public Google listings, pulled 11 Dec 2026. A sample one-page site is generated for every business on this list.</div>
   <button class="reset" id="reset">Clear all ticks</button>
 </footer>
@@ -72,7 +71,7 @@ footer a{color:#8ab4f8;text-decoration:none}
   function waHref(b){
     return 'https://wa.me/91'+b.p+'?text='+encodeURIComponent(message(b));
   }
-  var area='All', cat='All', q='';
+  var cat='All', q='';
   var countEl=document.getElementById('count'), bar=document.getElementById('bar');
   var queueEl=document.getElementById('queue'), listEl=document.getElementById('list');
   var queueLabel=document.getElementById('queueLabel'), allLabel=document.getElementById('allLabel');
@@ -108,9 +107,8 @@ footer a{color:#8ab4f8;text-decoration:none}
       });
     });
   }
-  function isFiltered(){ return q!=='' || area!=='All' || cat!=='All'; }
+  function isFiltered(){ return q!=='' || cat!=='All'; }
   function matches(b){
-    if(area!=='All' && b.a!==area) return false;
     if(cat!=='All' && b.c!==cat) return false;
     if(q){ var s=(b.n+' '+b.a+' '+b.c).toLowerCase(); if(s.indexOf(q)<0) return false; }
     return true;
@@ -153,14 +151,13 @@ footer a{color:#8ab4f8;text-decoration:none}
     el.addEventListener('click', function(ev){
       var t=ev.target.closest('.chip'); if(!t) return;
       var v=t.getAttribute('data-v');
-      if(key==='area') area=v; else cat=v;
+      cat=v;
       [].slice.call(el.querySelectorAll('.chip')).forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-v')===v?'true':'false'); });
       renderQueue(); renderList(true);
     });
   }
-  var areas=['All'], cats=['All'];
-  BIZ.forEach(function(b){ if(areas.indexOf(b.a)<0) areas.push(b.a); if(cats.indexOf(b.c)<0) cats.push(b.c); });
-  chipRow(document.getElementById('areas'), areas, 'area');
+  var cats=['All'];
+  BIZ.forEach(function(b){ if(cats.indexOf(b.c)<0) cats.push(b.c); });
   chipRow(document.getElementById('cats'), cats, 'cat');
   document.getElementById('q').addEventListener('input', function(e){
     q=e.target.value.trim().toLowerCase(); renderQueue(); renderList(true);
