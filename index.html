@@ -25,7 +25,10 @@ h2.sec{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8f8f8
 .num{font-size:11.5px;color:#7d7d7d;letter-spacing:.05em;text-transform:uppercase}
 .name{font-size:16.5px;font-weight:700;margin:2px 0 2px;line-height:1.25}
 .meta{font-size:12.5px;color:#9a9a9a}
-.msg{font-size:13.5px;color:#dcdcdc;background:#111;border:1px solid #222;border-radius:10px;padding:10px;margin:9px 0}
+.msg{font-size:13.5px;color:#dcdcdc;background:#111;border:1px solid #222;border-radius:10px;padding:10px;margin:9px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.msg.open{display:block;-webkit-line-clamp:none;overflow:visible}
+.viewbtn{display:block;text-align:center;background:#232323;border:1px solid #3a3a3a;color:#f2f2f2;text-decoration:none;padding:12px;border-radius:11px;font-weight:600;font-size:14.5px;margin:10px 0 0}
+.more{background:none;border:0;color:#8ab4f8;font-size:12.5px;padding:7px 0 2px;cursor:pointer;display:block}
 a.wa{display:block;text-align:center;background:#1fa855;color:#fff;text-decoration:none;padding:13px;border-radius:11px;font-weight:600;font-size:15px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;flex-wrap:wrap}
 a.mock{color:#8ab4f8;font-size:13px;text-decoration:none}
@@ -88,10 +91,11 @@ footer a{color:#8ab4f8;text-decoration:none}
       '<div class="num">'+idx+' &middot; '+esc(b.c)+' &middot; '+esc(b.a)+'</div>'+
       '<div class="name">'+esc(b.n)+'</div>'+
       '<div class="meta">'+nf(b.r)+' reviews &middot; '+esc(b.g)+' &#9733; &middot; '+esc(b.p)+'</div>'+
+      '<a class="viewbtn" href="'+esc(mockURL(b))+'" target="_blank" rel="noopener">View sample site &rarr;</a>'+
       '<div class="msg">'+esc(message(b))+'</div>'+
+      '<button class="more" type="button">Show full message</button>'+
       '<a class="wa" href="'+esc(waHref(b))+'" target="_blank" rel="noopener">Send on WhatsApp</a>'+
-      '<div class="row"><a class="mock" href="'+esc(mockURL(b))+'" target="_blank" rel="noopener">Open their sample site &rarr;</a>'+
-      '<label class="tick"><input type="checkbox" data-slug="'+b.s+'"'+(done?' checked':'')+'> sent</label></div>'+
+      '<div class="row"><label class="tick"><input type="checkbox" data-slug="'+b.s+'"'+(done?' checked':'')+'> sent</label></div>'+
       '</div>';
   }
   function bind(root){
@@ -167,6 +171,13 @@ footer a{color:#8ab4f8;text-decoration:none}
   document.getElementById('reset').addEventListener('click', function(){
     if(!confirm('Clear all ticks?')) return;
     state={}; save(); renderCount(); renderQueue(); renderList(true);
+  });
+  document.addEventListener('click', function(ev){
+    var t=ev.target.closest('.more'); if(!t) return;
+    var c=t.closest('.card'); if(!c) return;
+    var m=c.querySelector('.msg'); if(!m) return;
+    var open=m.classList.toggle('open');
+    t.textContent = open ? 'Show less' : 'Show full message';
   });
   renderCount(); renderQueue(); renderList(true);
 })();
