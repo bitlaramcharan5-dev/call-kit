@@ -68,15 +68,7 @@ footer a{color:#8ab4f8;text-decoration:none}
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function nf(n){ return n.toLocaleString('en-IN'); }
   function mockURL(b){ return 'mock.html?b='+encodeURIComponent(b.s); }
-  function message(b){
-    return 'Namaste '+b.n+' team, this is Ram Charan from Warangal. I could not find a website for you on Google, so I made a sample one-page site for '+b.n+' to look at: https://bitlaramcharan5-dev.github.io/call-kit/'+mockURL(b)+'
-
-It shows your name, area, address and phone, with a call button and a WhatsApp button, so you can see how your own site would look. Nothing to sign, nothing to pay to look.'+'
-
-If you like it, I will finish it with your timings, services and photos. Website Rs 5,000, domain separate.'+'
-
-- Ram Charan | +91 93817 20929';
-  }
+  function message(b){ return 'Namaste '+b.n+' team, this is Ram Charan from Warangal. I could not find a website for you on Google, so I made a sample one-page site for '+b.n+' to look at: https://bitlaramcharan5-dev.github.io/call-kit/'+mockURL(b)+String.fromCharCode(10)+String.fromCharCode(10)+'It shows your name, area, address and phone, with a call button and a WhatsApp button, so you can see how your own site would look. Nothing to sign, nothing to pay to look.'+String.fromCharCode(10)+String.fromCharCode(10)+'If you like it, I will finish it with your timings, services and photos. Website Rs 5,000, domain separate.'+String.fromCharCode(10)+String.fromCharCode(10)+'- Ram Charan | +91 93817 20929'; }
   function waHref(b){
     return 'https://wa.me/91'+b.p+'?text='+encodeURIComponent(message(b));
   }
