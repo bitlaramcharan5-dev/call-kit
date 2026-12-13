@@ -61,7 +61,7 @@ footer a{color:#8ab4f8;text-decoration:none}
 <script src="data.js"></script>
 <script>
 (function(){
-  var BIZ=window.BIZ||[], KEY='ram-kit-v3', QUEUE=25, BATCH=30;
+  var BIZ=window.BIZ||[], KEY='ram-kit-v3', QUEUE=63, BATCH=100;
   var state={};
   try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
