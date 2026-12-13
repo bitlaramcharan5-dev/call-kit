@@ -14,9 +14,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import base64, json, os
-          p = "assets.b64.json"
-          if os.path.exists(p):
+          import base64, glob, json, os
+          for p in sorted(glob.glob("*.b64.json")):
               d = json.load(open(p))
               for path, b in d.items():
                   d1 = os.path.dirname(path)
@@ -25,8 +24,6 @@ jobs:
                   with open(path, "wb") as f:
                       f.write(base64.b64decode(b))
                   print("wrote", path, os.path.getsize(path))
-          else:
-              print("no assets.b64.json")
           PY
       - name: Commit decoded assets
         run: |
