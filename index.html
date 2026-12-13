@@ -129,7 +129,9 @@ footer a{color:#8ab4f8;text-decoration:none}
   var shown=0, current=[];
   function renderList(reset){
     current = BIZ.map(function(b,i){return {b:b,i:i};}).filter(function(x){return matches(x.b);});
-    allLabel.textContent = isFiltered() ? ('Results ('+current.length+')') : ('All businesses ('+BIZ.length+')');
+    if(!isFiltered()){ listEl.innerHTML=''; allLabel.style.display='none'; shown=current.length; return; }
+    allLabel.style.display='';
+    allLabel.textContent = 'Results ('+current.length+')';
     if(reset){ shown=0; listEl.innerHTML=''; }
     var end=Math.min(shown+BATCH, current.length), out=[];
     for(var i=shown;i<end;i++){ out.push(card(current[i].b, current[i].i+1)); }
